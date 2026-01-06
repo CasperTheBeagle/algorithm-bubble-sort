@@ -7,6 +7,24 @@
 */
 
 // Start coding here
+function sortedFromMinToMax(numbers) {
+  let n = numbers.length;
+  
+  // Outer loop to access each element
+  for (let i = 0; i < n; i++) {
+    // Inner loop to compare adjacent elements
+    // (n - 1 - i) is an optimization: the last i elements are already sorted
+    for (let j = 0; j < n - 1 - i; j++) {
+      // If the current element is greater than the next, swap them
+      if (numbers[j] > numbers[j + 1]) {
+        let temp = numbers[j];
+        numbers[j] = numbers[j + 1];
+        numbers[j + 1] = temp;
+      }
+    }
+  }
+  return numbers;
+}
 
 const numbers = [64, 34, 25, 12, 22, 11, 90];
 console.log(sortedFromMinToMax(numbers)); // [11, 12, 22, 25, 34, 64, 90]
